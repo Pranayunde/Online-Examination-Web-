@@ -1,0 +1,3 @@
+package com.example.exam.servlet;
+import javax.servlet.annotation.WebServlet;import javax.servlet.http.*;import javax.servlet.*;import java.io.IOException;
+@WebServlet("") public class HomeServlet extends HttpServlet {protected void doGet(HttpServletRequest q,HttpServletResponse s)throws IOException{HttpSession x=q.getSession(false);if(x!=null&&"admin".equals(x.getAttribute("role")))s.sendRedirect(q.getContextPath()+"/admin/dashboard");else if(x!=null&&"student".equals(x.getAttribute("role")))s.sendRedirect(q.getContextPath()+"/student/dashboard");else s.sendRedirect(q.getContextPath()+"/login");}}
